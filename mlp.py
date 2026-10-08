@@ -17,7 +17,7 @@ def softmax(z):
     exp_z = np.exp(z_shifted)
     return exp_z / np.sum(exp_z, axis=1, keepdims=True)
 
-# функция активации
+# функция потерь
 def cross_entropy_loss(y_true, y_pred):
     eps = 1e-15
     y_pred = np.clip(y_pred, eps, 1 - eps)
