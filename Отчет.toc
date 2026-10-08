@@ -1,0 +1,36 @@
+\babel@toc {russian}{}\relax 
+\contentsline {section}{\numberline {1}Введение}{2}{section.1}%
+\contentsline {section}{\numberline {2}Анализ и предобработка данных}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Описание набора данных}{2}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Разделение данных}{2}{subsection.2.2}%
+\contentsline {subsection}{\numberline {2.3}Нормализация признаков}{2}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Кодирование меток}{3}{subsection.2.4}%
+\contentsline {section}{\numberline {3}Математическое обоснование алгоритмов}{3}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Прямое распространение (Forward Pass)}{3}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}Функции активации}{3}{subsection.3.2}%
+\contentsline {subsubsection}{\numberline {3.2.1}ReLU (Rectified Linear Unit)}{3}{subsubsection.3.2.1}%
+\contentsline {subsubsection}{\numberline {3.2.2}Softmax}{4}{subsubsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.3}Функция потерь}{4}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Обратное распространение ошибки (Backpropagation)}{4}{subsection.3.4}%
+\contentsline {subsubsection}{\numberline {3.4.1}Градиент для выходного слоя}{4}{subsubsection.3.4.1}%
+\contentsline {subsubsection}{\numberline {3.4.2}Градиенты по весам и смещениям}{5}{subsubsection.3.4.2}%
+\contentsline {subsubsection}{\numberline {3.4.3}Градиенты для скрытых слоёв}{5}{subsubsection.3.4.3}%
+\contentsline {subsection}{\numberline {3.5}Градиентный спуск}{5}{subsection.3.5}%
+\contentsline {section}{\numberline {4}Архитектура нейронной сети}{5}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Инициализация весов}{5}{subsection.4.1}%
+\contentsline {section}{\numberline {5}Программная реализация}{6}{section.5}%
+\contentsline {subsection}{\numberline {5.1}Программа 1: Разделение данных (\texttt {split\_data.py})}{6}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Программа 2: Обучение модели (\texttt {train.py})}{6}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Программа 3: Прогнозирование (\texttt {predict.py})}{6}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Ядро нейросети (\texttt {mlp.py})}{6}{subsection.5.4}%
+\contentsline {section}{\numberline {6}Результаты обучения и оценка модели}{6}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Параметры обучения}{6}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Кривые обучения}{7}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.3}Анализ кривых обучения}{7}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Итоговые метрики на тестовой выборке}{7}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}Матрица ошибок (Confusion Matrix)}{8}{subsection.6.5}%
+\contentsline {section}{\numberline {7}Анализ ошибок}{8}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Ложноотрицательный результат (False Negative)}{8}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Ложноположительный результат (False Positive)}{8}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Рекомендации для улучшения}{8}{subsection.7.3}%
+\contentsline {section}{\numberline {8}Заключение}{8}{section.8}%

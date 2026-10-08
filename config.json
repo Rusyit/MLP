@@ -1,0 +1,8 @@
+{
+    "layers": [30, 64, 32, 2],
+    "activations": ["relu", "relu", "softmax"],
+    "learning_rate": 0.01,
+    "epochs": 300,
+    "batch_size": 32,
+    "seed": 42
+}

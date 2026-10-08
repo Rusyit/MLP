@@ -1,0 +1,381 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\setsansfont{Arial}
+\setmonofont{Consolas} 
+\usepackage[russian]{babel}
+\usepackage{amsmath, amssymb, amsfonts}
+\usepackage{mathtools}
+\usepackage{graphicx}
+\usepackage{geometry}
+\geometry{top=2cm, bottom=2cm, left=2.5cm, right=1.5cm}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{hyperref}
+\usepackage{microtype}   
+\usepackage{listings}
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstset{
+	backgroundcolor=\color{backcolour},
+	commentstyle=\color{codegreen},
+	keywordstyle=\color{magenta},
+	numberstyle=\tiny\color{codegray},
+	stringstyle=\color{codepurple},
+	basicstyle=\ttfamily\footnotesize,
+	breakatwhitespace=false,
+	breaklines=true,
+	captionpos=b,
+	keepspaces=true,
+	numbers=left,
+	numbersep=5pt,
+	showspaces=false,
+	showstringspaces=false,
+	showtabs=false,
+	tabsize=4,
+	language=Python,
+	literate={а}{{\selectfont\char224}}1 {б}{{\selectfont\char225}}1 {в}{{\selectfont\char226}}1 {г}{{\selectfont\char227}}1 {д}{{\selectfont\char228}}1 {е}{{\selectfont\char229}}1 {ё}{{\"e}}1 {ж}{{\selectfont\char230}}1 {з}{{\selectfont\char231}}1 {и}{{\selectfont\char232}}1 {й}{{\selectfont\char233}}1 {к}{{\selectfont\char234}}1 {л}{{\selectfont\char235}}1 {м}{{\selectfont\char236}}1 {н}{{\selectfont\char237}}1 {о}{{\selectfont\char238}}1 {п}{{\selectfont\char239}}1 {р}{{\selectfont\char240}}1 {с}{{\selectfont\char241}}1 {т}{{\selectfont\char242}}1 {у}{{\selectfont\char243}}1 {ф}{{\selectfont\char244}}1 {х}{{\selectfont\char245}}1 {ц}{{\selectfont\char246}}1 {ч}{{\selectfont\char247}}1 {ш}{{\selectfont\char248}}1 {щ}{{\selectfont\char249}}1 {ъ}{{\selectfont\char250}}1 {ы}{{\selectfont\char251}}1 {ь}{{\selectfont\char252}}1 {э}{{\selectfont\char253}}1 {ю}{{\selectfont\char254}}1 {я}{{\selectfont\char255}}1 {А}{{\selectfont\char192}}1 {Б}{{\selectfont\char193}}1 {В}{{\selectfont\char194}}1 {Г}{{\selectfont\char195}}1 {Д}{{\selectfont\char196}}1 {Е}{{\selectfont\char197}}1 {Ё}{{\"E}}1 {Ж}{{\selectfont\char198}}1 {З}{{\selectfont\char199}}1 {И}{{\selectfont\char200}}1 {Й}{{\selectfont\char201}}1 {К}{{\selectfont\char202}}1 {Л}{{\selectfont\char203}}1 {М}{{\selectfont\char204}}1 {Н}{{\selectfont\char205}}1 {О}{{\selectfont\char206}}1 {П}{{\selectfont\char207}}1 {Р}{{\selectfont\char208}}1 {С}{{\selectfont\char209}}1 {Т}{{\selectfont\char210}}1 {У}{{\selectfont\char211}}1 {Ф}{{\selectfont\char212}}1 {Х}{{\selectfont\char213}}1 {Ц}{{\selectfont\char214}}1 {Ч}{{\selectfont\char215}}1 {Ш}{{\selectfont\char216}}1 {Щ}{{\selectfont\char217}}1 {Ъ}{{\selectfont\char218}}1 {Ы}{{\selectfont\char219}}1 {Ь}{{\selectfont\char220}}1 {Э}{{\selectfont\char221}}1 {Ю}{{\selectfont\char222}}1 {Я}{{\selectfont\char223}}1
+}
+
+
+\sloppy
+
+\begin{document}
+	
+	\begin{titlepage}
+		\centering
+		\vspace*{5cm}  
+		
+		{\Huge Отчёт по проекту:\par}
+		\vspace{0.5cm}
+		{\LARGE\bfseries Многослойный персептрон\par}
+		\vspace{1.5cm}		
+		{\large Выполнил студент 09-322 группы: Хайруллин Рустам\par}
+	\end{titlepage}
+	
+	
+	\newpage
+	
+	\section*{Введение}
+	
+	Целью данного проекта является реализация алгоритмов обучения искусственной нейронной сети (многослойного персептрона) с нуля на языке программирования Python. 
+	
+	Задача состоит в бинарной классификации данных о раке молочной железы. Целевая переменная (\textit{diagnosis}) принимает значения \textit{M} (злокачественная) или \textit{B} (доброкачественная).
+	
+	\section*{Анализ и предобработка данных}
+	
+	Исходный набор данных \texttt{data.csv} содержит 569 записей и 32 столбца:
+	\begin{itemize}
+		\item \textbf{Столбец 0}: Идентификатор образца (id)
+		\item \textbf{Столбец 1}: Целевая метка (diagnosis) --- M или B
+		\item \textbf{Столбцы 2--31}: 30 числовых признаков, описывающих характеристики ядра клетки
+	\end{itemize}
+	
+	\subsection*{Разделение данных}
+	
+	Для объективной оценки модели набор данных был разделён на обучающую (80\%, 456 образцов) и тестовую (20\%, 113 образцов) выборки. Разделение стратифицировано по целевому классу для сохранения исходных пропорций классов M и B в обеих выборках.
+	
+	\subsection*{Нормализация признаков}
+	
+	Поскольку признаки имеют разные масштабы (например, площадь может достигать значений 2000, а фрактальная размерность --- около 0.1), перед обучением применяется стандартизация (Z-score normalization):
+	
+	\begin{equation*}
+		x_{\text{norm}} = \frac{x - \mu}{\sigma}
+	\end{equation*}
+	
+	где $\mu$ --- среднее значение признака, $\sigma$ --- его стандартное отклонение, вычисленные на обучающей выборке. Эти же параметры ($\mu, \sigma$) используются для нормализации тестовой выборки.
+	
+	\section*{Математическое обоснование}
+	
+	\subsection*{Прямое распространение}
+	
+	Прямое распространение --- это процесс вычисления выхода нейронной сети для заданного входного вектора. Для каждого слоя $l$ вычисляются линейная комбинация входов и активация:
+	
+	\begin{align*}
+		Z^{(l)} &= A^{(l-1)} W^{(l)} + b^{(l)} \\
+		A^{(l)} &= g^{(l)}(Z^{(l)})
+	\end{align*}
+	
+	где:
+	\begin{itemize}
+		\item $W^{(l)}$ --- матрица весов слоя $l$ размером $(n_{\text{in}}, n_{\text{out}})$
+		\item $b^{(l)}$ --- вектор смещений размером $(1, n_{\text{out}})$
+		\item $A^{(0)} = X$ --- входные данные (матрица признаков)
+		\item $g^{(l)}$ --- функция активации слоя $l$
+		\item $Z^{(l)}$ --- линейная комбинация
+		\item $A^{(l)}$ --- активации слоя $l$
+	\end{itemize}
+	
+	\subsection*{Функции активации}
+	
+	\subsubsection*{ReLU}
+	
+	Для скрытых слоёв используется функция активации ReLU:
+	
+	\begin{equation*}
+		g(z) = \max(0, z) = \begin{cases} 
+			z, & \text{если } z > 0 \\
+			0, & \text{если } z \leq 0
+		\end{cases}
+	\end{equation*}
+	
+	Её производная:
+	
+	\begin{equation*}
+		g'(z) = \begin{cases} 
+			1, & \text{если } z > 0 \\
+			0, & \text{если } z \leq 0
+		\end{cases}
+	\end{equation*}
+	
+	\textbf{Преимущества ReLU:}
+	\begin{itemize}
+		\item Простота вычисления
+		\item Решает проблему затухающих градиентов (в отличие от сигмоиды)
+	\end{itemize}
+	
+	\subsubsection*{Softmax}
+	
+	Для выходного слоя используется функция Softmax:
+	
+	\begin{equation*}
+		g(z_i) = \frac{e^{z_i}}{\sum_{j=1}^{C} e^{z_j}}
+	\end{equation*}
+	
+	где $C$ --- количество классов (в нашем случае $C=2$).
+	
+	Для численной стабильности из вектора $z$ вычитается его максимальное значение перед вычислением экспоненты:
+	
+	\begin{equation*}
+		g(z_i) = \frac{e^{z_i - \max(z)}}{\sum_{j=1}^{C} e^{z_j - \max(z)}}
+	\end{equation*}
+	
+	Это не меняет результат, так как Softmax инвариантен к сдвигу, но предотвращает переполнение при вычислении экспоненты больших чисел.
+	
+	\subsection*{Функция потерь}
+	
+	Используется функция категориальной кросс-энтропии:
+	
+	\begin{equation*}
+		L = -\frac{1}{N} \sum_{i=1}^{N} \sum_{c=1}^{C} y_{i,c} \log(\hat{y}_{i,c})
+	\end{equation*}
+	
+	где:
+	\begin{itemize}
+		\item $N$ --- размер батча
+		\item $C$ --- количество классов ($C=2$)
+		\item $y_{i,c}$ --- истинная метка (one-hot encoded)
+		\item $\hat{y}_{i,c}$ --- предсказанная вероятность
+	\end{itemize}
+	
+	Для избежания $\log(0)$ к предсказаниям добавляется малая константа $\varepsilon = 10^{-15}$:
+	
+	\begin{equation*}
+		L = -\frac{1}{N} \sum_{i=1}^{N} \sum_{c=1}^{C} y_{i,c} \log(\hat{y}_{i,c} + \varepsilon)
+	\end{equation*}
+	
+	\subsection*{Обратное распространение ошибки}
+	
+	Обратное распространение --- это алгоритм вычисления градиентов функции потерь по всем весам и смещениям сети.
+	
+	Градиент для выходного слоя:
+	
+	Для выходного слоя с функцией активации Softmax и функцией потерь Cross-Entropy градиент по $Z^{(L)}$ упрощается до формы:
+	
+	\begin{equation*}
+		\frac{\partial L}{\partial Z^{(L)}} = \hat{Y} - Y
+	\end{equation*}
+	
+	где $\hat{Y}$ --- предсказанные вероятности, $Y$ --- истинные метки (one-hot).
+	
+	Градиенты по весам и смещениям:
+	
+	Для выходного слоя:
+	
+	\begin{align*}
+		\frac{\partial L}{\partial W^{(L)}} &= \frac{1}{N} (A^{(L-1)})^T \cdot \frac{\partial L}{\partial Z^{(L)}} \\
+		\frac{\partial L}{\partial b^{(L)}} &= \frac{1}{N} \sum_{i=1}^{N} \frac{\partial L}{\partial Z^{(L)}}
+	\end{align*}
+	
+	Градиенты для скрытых слоёв:
+	
+	Для скрытых слоёв градиент распространяется назад через правило:
+	
+	\begin{equation*}
+		\frac{\partial L}{\partial Z^{(l)}} = \left( \frac{\partial L}{\partial Z^{(l+1)}} \cdot (W^{(l+1)})^T \right) \odot g'(Z^{(l)})
+	\end{equation*}
+	
+	где $\odot$ --- поэлементное умножение (произведение Адамара), $g'(Z^{(l)})$ --- производная функции активации.
+	
+	Градиентный спуск:
+	
+	Обновление параметров модели происходит по формуле:
+	
+	\begin{equation*}
+		W^{(l)} = W^{(l)} - \eta \frac{\partial L}{\partial W^{(l)}}
+	\end{equation*}
+	
+	\begin{equation*}
+		b^{(l)} = b^{(l)} - \eta \frac{\partial L}{\partial b^{(l)}}
+	\end{equation*}
+	
+	где $\eta$ --- скорость обучения (learning rate). В проекте $\eta = 0.01$.
+	
+	Используется стохастический градиентный спуск с мини-батчами: данные разбиваются на группы по 32 образца (batch\_size=32), и веса обновляются после каждого батча.
+	
+	\section*{Архитектура нейронной сети}
+	
+	Реализован многослойный персептрон со следующей архитектурой (конфигурируемой через \texttt{config.json}):
+	
+	\begin{itemize}
+		\item \textbf{Входной слой}: 30 нейронов (по количеству признаков)
+		\item \textbf{Скрытый слой 1}: 64 нейрона, функция активации ReLU
+		\item \textbf{Скрытый слой 2}: 32 нейрона, функция активации ReLU
+		\item \textbf{Выходной слой}: 2 нейрона, функция активации Softmax
+	\end{itemize}
+	
+	Архитектура записывается как список: \texttt{[30, 64, 32, 2]}.
+	
+	\subsection*{Инициализация весов}
+	
+	Веса инициализируются по методу Xavier:
+	
+	\begin{equation*}
+		W \sim \mathcal{N}\left(0, \sqrt{\frac{2}{n_{\text{in}} + n_{\text{out}}}}\right)
+	\end{equation*}
+	
+	Смещения инициализируются нулями: $b = 0$.
+	
+	\section*{Программная реализация}
+	
+	Проект состоит из трёх основных программ:
+	
+	{Программа 1: Разделение данных (\texttt{split\_data.py})}
+	
+	Загружает \texttt{data.csv}, выполняет разделение данных в соотношении 80/20 с фиксированным seed=42 и сохраняет результаты в \texttt{train\_data.csv} и \texttt{test\_data.csv}.
+	
+	{Программа 2: Обучение модели (\texttt{train.py})}
+	
+	Загружает обучающие данные, предобрабатывает их (нормализация Z-score), инициализирует веса, запускает цикл обучения с выводом метрик (Loss, Accuracy) на каждой эпохе, строит графики кривых обучения и сохраняет обученную модель в \texttt{model.json}.
+	
+	{Программа 3: Прогнозирование (\texttt{predict.py})}
+	
+	Загружает \texttt{model.json} и \texttt{test\_data.csv}, применяет сохранённые параметры нормализации, выполняет прямое распространение и оценивает модель с помощью бинарной кросс-энтропии и точности (Accuracy).
+	
+	{Ядро нейросети (\texttt{mlp.py})}
+	
+	Содержит класс \texttt{MLP} с методами:
+	\begin{itemize}
+		\item \texttt{forward(X)}: прямое распространение
+		\item \texttt{backward(y\_true, y\_pred)}: обратное распространение ошибки
+		\item \texttt{update\_weights()}: обновление весов градиентным спуском
+		\item \texttt{train\_epoch(X, y, batch\_size)}: обучение на одной эпохе
+		\item \texttt{predict(X)}: прогнозирование классов
+		\item \texttt{evaluate(X, y)}: оценка модели
+		\item \texttt{save\_model(filepath)}: сохранение модели
+		\item \texttt{load\_model(filepath)}: загрузка модели
+	\end{itemize}
+	
+	\section*{Результаты обучения и оценка модели}
+	
+	\subsection*{Параметры обучения}
+	
+	\begin{itemize}
+		\item Архитектура: [30, 64, 32, 2]
+		\item Функции активации: [ReLU, ReLU, Softmax]
+		\item Скорость обучения (learning rate): 0.01
+		\item Количество эпох: 300
+		\item Размер мини-батча: 32
+		\item Seed: 42
+	\end{itemize}
+	
+	\subsection*{Графики обучения}
+	
+	На рисунке 1 представлены кривые потерь (Loss) и точности (Accuracy) на обучающей и тестовой выборках в процессе обучения модели.
+	
+	\begin{figure}[H]
+		\centering
+		\includegraphics[width=0.95\textwidth]{learning_curves.png}
+		\caption{Кривые потерь (Loss) и точности (Accuracy) на обучающей и тестовой выборках.}
+		\label{fig:curves}
+	\end{figure}
+	
+	\subsection*{Анализ кривых обучения}
+	
+	\textbf{Кривая потерь:}
+	\begin{itemize}
+		\item Train Loss быстро снижается с 0.64 до 0.1 за первые 50 эпох, затем продолжает медленно уменьшаться до 0.018.
+		\item Test Loss также быстро падает до 0.06 к 50-й эпохе и стабилизируется на этом уровне.
+		\item Небольшой разрыв между Train и Test Loss ($\sim$0.04) свидетельствует об отсутствии переобучения.
+		\item Стабилизация Test Loss после 50-й эпохи указывает на то, что модель достигла своего предела обобщения.
+	\end{itemize}
+	
+	\textbf{Кривая точности:}
+	\begin{itemize}
+		\item Train Accuracy быстро растёт до 98\% за первые 50 эпох и продолжает медленно приближаться к 100\%.
+		\item Test Accuracy достигает 98\% к 50-й эпохе и остаётся стабильным на уровне 98.23\%.
+		\item Близкое совпадение кривых Train и Test Accuracy подтверждает хорошее обобщение модели.
+	\end{itemize}
+	
+	\subsection*{Итоговые метрики на тестовой выборке}
+	
+	\begin{itemize}
+		\item \textbf{Точность (Accuracy)}: 98.23\%
+		\item \textbf{Кросс-энтропия (Loss)}: 0.0599
+		\item \textbf{Всего образцов}: 113
+		\item \textbf{Правильных предсказаний}: 111
+		\item \textbf{Ошибок}: 2
+	\end{itemize}
+	
+	\subsection*{Матрица ошибок}
+	
+	\begin{table}[H]
+		\centering
+		\caption{Матрица ошибок на тестовой выборке}
+		\label{tab:confusion}
+		\begin{tabular}{|l|c|c|}
+			\hline
+			& \multicolumn{2}{c|}{\textbf{Предсказано}} \\
+			\cline{2-3}
+			\textbf{Истина} & \textbf{M (0)} & \textbf{B (1)} \\
+			\hline
+			\textbf{M (0)} & 41 (True Positive) & 1 (False Negative) \\
+			\hline
+			\textbf{B (1)} & 1 (False Positive) & 70 (True Negative) \\
+			\hline
+		\end{tabular}
+	\end{table}
+	
+	Модель допустила лишь 1 ложноотрицательное и 1 ложноположительное предсказание.
+	
+	\section*{Анализ ошибок}
+	
+	\subsection*{Ложноотрицательный результат (False Negative)}
+	
+	Один образец класса M (злокачественная опухоль) был классифицирован как B (доброкачественная). Вероятности предсказания: P(M)=0.0118, P(B)=0.9882.
+	
+	\textbf{Важность в медицинской диагностике:} Это наиболее опасный тип ошибки, так как пациент может быть отправлен домой без лечения, что позволит раку развиваться.
+	
+	\textbf{Причины:} Данный образец находится вблизи границы принятия решений и имеет характеристики, близкие к доброкачественным опухолям.
+	
+	\subsection*{Ложноположительный результат (False Positive)}
+	
+	Один образец класса B (доброкачественная опухоль) был классифицирован как M (злокачественная).
+	
+	\textbf{Важность в медицинской диагностике:} Менее опасный тип ошибки --- пациент будет направлен на дополнительные обследования, но это не несёт прямой угрозы жизни.
+	
+	\section*{Заключение}
+	
+	В ходе выполнения проекта был успешно реализован многослойный персептрон с нуля.
+	
+	Достигнутая точность 98.23\% на тестовой выборке подтверждает корректность математических выкладок и программной реализации. Модель демонстрирует хорошее обобщение без признаков переобучения, что подтверждается стабильностью метрик на тестовой выборке и близким совпадением кривых обучения и тестирования.
+	
+	Проект полностью соответствует требованиям задания: реализованы три программы (разделение данных, обучение, прогнозирование), использованы алгоритмы обратного распространения ошибки и градиентного спуска, модель сохраняет архитектуру и веса в файл, результаты оцениваются через бинарную кросс-энтропию.
+	
+\end{document}
